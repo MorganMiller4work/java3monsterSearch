@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monster</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+    <p><a th:href="@{/monsters}">&larr; Back to search</a></p>
+
+    <p th:if="${monster == null}">That monster could not be found.</p>
+
+    <section th:if="${monster != null}">
+        <h1 th:text="${monster.name}">Name</h1>
+        <img th:if="${monster.imageUrl != null}" th:src="${monster.imageUrl}" th:alt="${monster.name}">
+        <p th:text="${monster.size + ' ' + monster.type + ', ' + monster.alignment}">Size type, alignment</p>
+
+        <table>
+            <tr><th>Armor Class</th><td th:text="${monster.armorClass}">0</td></tr>
+            <tr><th>Hit Points</th><td th:text="${monster.hitPoints}">0</td></tr>
+            <tr><th>Challenge Rating</th><td th:text="${monster.challengeRating}">0</td></tr>
+            <tr><th>XP</th><td th:text="${monster.xp}">0</td></tr>
+        </table>
+
+        <h2>Add to an encounter</h2>
+        <form th:if="${!#lists.isEmpty(encounters)}" th:action="@{/encounters/add}" method="post" class="inline-form">
+            <input type="hidden" name="monsterIndex" th:value="${monster.monsterIndex}">
+            <label>Encounter
+                <select name="encounterId">
+                    <option th:each="e : ${encounters}" th:value="${e.id}"
+                            th:text="${e.name + ' (' + e.partySize + ' x level ' + e.partyLevel + ')'}">Name</option>
+                </select>
+            </label>
+            <label>Quantity
+                <input type="number" name="quantity" value="1" min="1" max="50">
+            </label>
+            <button type="submit">Add</button>
+        </form>
+        <p th:if="${#lists.isEmpty(encounters)}">
+            You have no encounters yet. <a th:href="@{/encounters/new}">Create one</a> first.
+        </p>
+    </section>
+</main>
+</body>
+</html>

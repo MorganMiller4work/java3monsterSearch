@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Fragments</title></head>
+<body>
+<nav th:fragment="nav" class="nav">
+    <strong>Encounter Builder</strong>
+    <a th:href="@{/monsters}">Monsters</a>
+    <a th:href="@{/encounters}">My Encounters</a>
+    <a th:href="@{/encounters/new}">New Encounter</a>
+</nav>
+</body>
+</html>

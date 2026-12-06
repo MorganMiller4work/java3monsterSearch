@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Encounters</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+    <h1>My Encounters</h1>
+    <p><a class="button" th:href="@{/encounters/new}">+ New encounter</a></p>
+
+    <p th:if="${#lists.isEmpty(rows)}">No saved encounters yet.</p>
+
+    <table th:if="${!#lists.isEmpty(rows)}">
+        <thead>
+        <tr><th>Name</th><th>Party</th><th>Monsters</th><th>Total XP</th><th>Difficulty</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="row : ${rows}">
+            <td><a th:href="@{/encounters/{id}(id=${row.encounter_id})}" th:text="${row.name}">Name</a></td>
+            <td th:text="${row.party_size + ' x level ' + row.party_level}">4 x level 3</td>
+            <td th:text="${row.monster_count}">0</td>
+            <td th:text="${row.total_xp}">0</td>
+            <td><span class="badge" th:classappend="${'diff-' + #strings.toLowerCase(row.difficulty)}"
+                      th:text="${row.difficulty}">Easy</span></td>
+            <td>
+                <form th:action="@{/encounters/{id}/delete(id=${row.encounter_id})}" method="post"
+                      onsubmit="return confirm('Delete this encounter?');">
+                    <button type="submit" class="danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

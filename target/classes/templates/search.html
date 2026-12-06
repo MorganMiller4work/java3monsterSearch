@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monster Search</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+    <h1>Monster Search</h1>
+
+    <form method="get" th:action="@{/monsters}" class="inline-form">
+        <input type="text" name="q" th:value="${q}" placeholder="Search by name (leave blank to list all)">
+        <button type="submit">Search</button>
+    </form>
+
+    <p class="muted" th:text="${#lists.size(results)} + ' monsters'">0 monsters</p>
+    <p th:if="${#lists.isEmpty(results)}">No monsters found. If your database is empty, run the import first.</p>
+
+    <table th:if="${!#lists.isEmpty(results)}">
+        <thead>
+        <tr><th>Name</th><th>Type</th><th>CR</th><th>XP</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="m : ${results}">
+            <td><a th:href="@{/monsters/{i}(i=${m.monsterIndex})}" th:text="${m.name}">Name</a></td>
+            <td th:text="${m.type}">type</td>
+            <td th:text="${m.challengeRating}">0</td>
+            <td th:text="${m.xp}">0</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

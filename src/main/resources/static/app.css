@@ -1,0 +1,48 @@
+/*
+    Application-wide styles for the Monster Search application. 
+*/
+
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f1ea; color: #222; }
+main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+a { color: #7a1f1f; }
+
+.nav { background: #2b2118; padding: .8rem 1.2rem; display: flex; gap: 1.2rem; align-items: center; }
+.nav strong { color: #e8d9b5; margin-right: 1rem; }
+.nav a { color: #f4f1ea; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+
+h1, h2 { margin-bottom: .5rem; }
+.muted { color: #666; }
+
+input[type=text], input[type=number], select, textarea {
+    padding: .5rem; border: 1px solid #bbb; border-radius: 4px; font: inherit;
+}
+input[type=text] { width: 60%; }
+button, .button {
+    padding: .5rem 1rem; cursor: pointer; border: 0; border-radius: 4px;
+    background: #7a1f1f; color: #fff; font: inherit; text-decoration: none; display: inline-block;
+}
+button.danger { background: #8a8a8a; padding: .3rem .7rem; }
+button.danger:hover { background: #b00020; }
+
+.inline-form { display: flex; gap: .8rem; align-items: end; flex-wrap: wrap; margin: 1rem 0; }
+.inline-form label, .stacked-form label { display: flex; flex-direction: column; gap: .3rem; }
+.stacked-form { display: flex; flex-direction: column; gap: 1rem; max-width: 420px; }
+.stacked-form input, .stacked-form textarea { width: 100%; box-sizing: border-box; }
+
+table { border-collapse: collapse; margin-top: 1rem; width: 100%; background: #fff; }
+th, td { text-align: left; padding: .5rem .8rem; border-bottom: 1px solid #ddd; }
+th { background: #ebe4d3; }
+img { max-width: 300px; height: auto; display: block; margin: 1rem 0; }
+
+.summary-box { display: flex; gap: 2rem; flex-wrap: wrap; background: #fff; padding: 1rem 1.2rem;
+    border-radius: 6px; border: 1px solid #ddd; margin: 1rem 0; }
+.summary-box div { display: flex; flex-direction: column; }
+.summary-box strong { font-size: 1.5rem; }
+
+.badge { padding: .2rem .6rem; border-radius: 12px; color: #fff; font-weight: 600; display: inline-block; background: #777; }
+.diff-trivial { background: #777; }
+.diff-easy { background: #2e7d32; }
+.diff-medium { background: #b8860b; }
+.diff-hard { background: #d9531e; }
+.diff-deadly { background: #b00020; }

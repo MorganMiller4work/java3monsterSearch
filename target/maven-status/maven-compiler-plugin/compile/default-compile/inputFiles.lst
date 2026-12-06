@@ -1,6 +1,10 @@
 D:\Java_02\monstersearch\src\main\java\edu\kirkwood\config\AppConfig.java
+D:\Java_02\monstersearch\src\main\java\edu\kirkwood\controller\AdminController.java
+D:\Java_02\monstersearch\src\main\java\edu\kirkwood\controller\EncounterController.java
+D:\Java_02\monstersearch\src\main\java\edu\kirkwood\controller\MonsterController.java
 D:\Java_02\monstersearch\src\main\java\edu\kirkwood\dao\json\JsonMonsterDAO.java
 D:\Java_02\monstersearch\src\main\java\edu\kirkwood\dao\MonsterDAO.java
+D:\Java_02\monstersearch\src\main\java\edu\kirkwood\dao\sql\EncounterRepository.java
 D:\Java_02\monstersearch\src\main\java\edu\kirkwood\dao\sql\MonsterRepository.java
 D:\Java_02\monstersearch\src\main\java\edu\kirkwood\dao\sql\SQLMonsterDAO.java
 D:\Java_02\monstersearch\src\main\java\edu\kirkwood\model\Encounter.java
@@ -14,3 +18,5 @@ D:\Java_02\monstersearch\src\main\java\edu\kirkwood\model\sql\EncounterEntity.ja
 D:\Java_02\monstersearch\src\main\java\edu\kirkwood\model\sql\EncounterMonsterEntity.java
 D:\Java_02\monstersearch\src\main\java\edu\kirkwood\model\sql\MonsterEntity.java
 D:\Java_02\monstersearch\src\main\java\edu\kirkwood\MyDataApplication.java
+D:\Java_02\monstersearch\src\main\java\edu\kirkwood\service\EncounterService.java
+D:\Java_02\monstersearch\src\main\java\edu\kirkwood\service\MonsterService.java

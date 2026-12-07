@@ -1,21 +1,24 @@
 package edu.kirkwood.dao.json;
 
-	
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.TimeUnit;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import edu.kirkwood.dao.MonsterDAO;
+import edu.kirkwood.model.Json.AbilityResponse;
 import edu.kirkwood.model.Json.MonsterDetailResponse;
 import edu.kirkwood.model.Json.MonsterListResponse;
 import edu.kirkwood.model.Json.MonsterSearchResult;
 import edu.kirkwood.model.Monster;
-import edu.kirkwood.dao.MonsterDAO;
+import edu.kirkwood.model.MonsterAbility;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.concurrent.TimeUnit;
 
 public class JsonMonsterDAO implements MonsterDAO {
     private final String apiURL;        // e.g. https://www.dnd5eapi.co/api/2014
@@ -54,7 +57,6 @@ public class JsonMonsterDAO implements MonsterDAO {
 
     @Override
     public List<Monster> getMonstersByChallengeRating(double challengeRating) throws IOException {
-        // Whole numbers must be sent as "1", not "1.0"
         String cr = (challengeRating == Math.floor(challengeRating))
                 ? String.valueOf((int) challengeRating)
                 : String.valueOf(challengeRating);
@@ -65,8 +67,6 @@ public class JsonMonsterDAO implements MonsterDAO {
             return monsters;
         }
         MonsterListResponse response = mapper.readValue(body, MonsterListResponse.class);
-
-        // The list only has index/name/url, so fetch full details for each
         for (MonsterSearchResult result : response.getResults()) {
             getMonsterByIndex(result.getIndex()).ifPresent(monsters::add);
         }
@@ -102,9 +102,89 @@ public class JsonMonsterDAO implements MonsterDAO {
         m.setArmorClass(r.getArmorClass() == null || r.getArmorClass().isEmpty()
                 ? 0 : r.getArmorClass().get(0).getValue());
         m.setHitPoints(r.getHitPoints());
+        m.setHitDice(r.getHitDice());
         m.setChallengeRating(r.getChallengeRating());
+        m.setProficiencyBonus(r.getProficiencyBonus());
         m.setXp(r.getXp());
         m.setImageUrl(r.getImage() == null ? null : imageBaseURL + r.getImage());
+
+        m.setStrength(r.getStrength());
+        m.setDexterity(r.getDexterity());
+        m.setConstitution(r.getConstitution());
+        m.setIntelligence(r.getIntelligence());
+        m.setWisdom(r.getWisdom());
+        m.setCharisma(r.getCharisma());
+
+        m.setSpeed(flatten(r.getSpeed()));
+        m.setSenses(flatten(r.getSenses()));
+        m.setLanguages(blankToNull(r.getLanguages()));
+
+        m.setDamageVulnerabilities(joinList(r.getDamageVulnerabilities()));
+        m.setDamageResistances(joinList(r.getDamageResistances()));
+        m.setDamageImmunities(joinList(r.getDamageImmunities()));
+        m.setConditionImmunities(flattenConditionImmunities(r.getConditionImmunities()));
+
+        addAbilities(m, "SPECIAL", r.getSpecialAbilities());
+        addAbilities(m, "ACTION", r.getActions());
+        addAbilities(m, "LEGENDARY", r.getLegendaryActions());
+        addAbilities(m, "REACTION", r.getReactions());
         return m;
+    }
+
+    private void addAbilities(Monster m, String type, List<AbilityResponse> items) {
+        if (items == null) {
+            return;
+        }
+        int order = m.getAbilities().size();
+        for (AbilityResponse a : items) {
+            if (a.getName() != null) {
+                m.getAbilities().add(new MonsterAbility(type, a.getName(), a.getDesc(), order++));
+            }
+        }
+    }
+
+    /** {"walk":"50 ft.","fly":"60 ft."} becomes "walk 50 ft., fly 60 ft." (null if empty). */
+    private String flatten(Map<String, Object> map) {
+        if (map == null || map.isEmpty()) {
+            return null;
+        }
+        List<String> parts = new ArrayList<>();
+        for (Map.Entry<String, Object> e : map.entrySet()) {
+            String key = e.getKey().replace('_', ' ');
+            Object value = e.getValue();
+            if (value instanceof Boolean flag) {
+                if (flag) {
+                    parts.add(key);          // e.g. "hover"
+                }
+            } else {
+                parts.add(key + " " + value);
+            }
+        }
+        return parts.isEmpty() ? null : String.join(", ", parts);
+    }
+
+    private String joinList(List<String> items) {
+        if (items == null || items.isEmpty()) {
+            return null;
+        }
+        return String.join(", ", items);
+    }
+
+    private String flattenConditionImmunities(List<Map<String, Object>> items) {
+        if (items == null || items.isEmpty()) {
+            return null;
+        }
+        List<String> names = new ArrayList<>();
+        for (Map<String, Object> item : items) {
+            Object name = item.get("name");
+            if (name != null) {
+                names.add(String.valueOf(name));
+            }
+        }
+        return names.isEmpty() ? null : String.join(", ", names);
+    }
+
+    private String blankToNull(String s) {
+        return (s == null || s.isBlank()) ? null : s.trim();
     }
 }

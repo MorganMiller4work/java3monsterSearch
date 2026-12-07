@@ -46,3 +46,16 @@ img { max-width: 300px; height: auto; display: block; margin: 1rem 0; }
 .diff-medium { background: #b8860b; }
 .diff-hard { background: #d9531e; }
 .diff-deadly { background: #b00020; }
+/* Add these lines to the end of your existing app.css */
+.stat-table { width: auto; min-width: 320px; }
+.stat-table th { background: transparent; width: 11rem; }
+
+.ability-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; margin: 1.2rem 0; }
+.ability { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: .6rem .3rem; text-align: center; }
+.ability span { display: block; font-size: .8rem; font-weight: 700; color: #7a1f1f; }
+.ability strong { font-size: 1.4rem; }
+.ability em { display: block; color: #666; font-style: normal; }
+
+.ability-entry { background: #fff; border-left: 4px solid #7a1f1f; padding: .6rem .9rem; margin: .5rem 0; }
+
+@media (max-width: 600px) { .ability-grid { grid-template-columns: repeat(3, 1fr); } }

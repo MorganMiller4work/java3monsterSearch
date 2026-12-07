@@ -16,14 +16,74 @@
     <section th:if="${monster != null}">
         <h1 th:text="${monster.name}">Name</h1>
         <img th:if="${monster.imageUrl != null}" th:src="${monster.imageUrl}" th:alt="${monster.name}">
-        <p th:text="${monster.size + ' ' + monster.type + ', ' + monster.alignment}">Size type, alignment</p>
+        <p class="muted" th:text="${monster.size + ' ' + monster.type + ', ' + monster.alignment}">Size type, alignment</p>
 
-        <table>
+        <table class="stat-table">
             <tr><th>Armor Class</th><td th:text="${monster.armorClass}">0</td></tr>
-            <tr><th>Hit Points</th><td th:text="${monster.hitPoints}">0</td></tr>
+            <tr><th>Hit Points</th>
+                <td th:text="${monster.hitPoints + (monster.hitDice != null ? ' (' + monster.hitDice + ')' : '')}">0</td></tr>
+            <tr th:if="${monster.speed != null}"><th>Speed</th><td th:text="${monster.speed}">30 ft.</td></tr>
             <tr><th>Challenge Rating</th><td th:text="${monster.challengeRating}">0</td></tr>
             <tr><th>XP</th><td th:text="${monster.xp}">0</td></tr>
+            <tr th:if="${monster.proficiencyBonus != null}"><th>Proficiency Bonus</th>
+                <td th:text="${'+' + monster.proficiencyBonus}">+2</td></tr>
         </table>
+
+        <div class="ability-grid" th:if="${monster.strength != null}">
+            <div class="ability"><span>STR</span><strong th:text="${monster.strength}">10</strong>
+                <em th:text="${'(' + monster.strengthModifier + ')'}">(+0)</em></div>
+            <div class="ability"><span>DEX</span><strong th:text="${monster.dexterity}">10</strong>
+                <em th:text="${'(' + monster.dexterityModifier + ')'}">(+0)</em></div>
+            <div class="ability"><span>CON</span><strong th:text="${monster.constitution}">10</strong>
+                <em th:text="${'(' + monster.constitutionModifier + ')'}">(+0)</em></div>
+            <div class="ability"><span>INT</span><strong th:text="${monster.intelligence}">10</strong>
+                <em th:text="${'(' + monster.intelligenceModifier + ')'}">(+0)</em></div>
+            <div class="ability"><span>WIS</span><strong th:text="${monster.wisdom}">10</strong>
+                <em th:text="${'(' + monster.wisdomModifier + ')'}">(+0)</em></div>
+            <div class="ability"><span>CHA</span><strong th:text="${monster.charisma}">10</strong>
+                <em th:text="${'(' + monster.charismaModifier + ')'}">(+0)</em></div>
+        </div>
+
+        <table class="stat-table">
+            <tr th:if="${monster.senses != null}"><th>Senses</th><td th:text="${monster.senses}">Senses</td></tr>
+            <tr th:if="${monster.languages != null}"><th>Languages</th><td th:text="${monster.languages}">Languages</td></tr>
+            <tr th:if="${monster.damageVulnerabilities != null}"><th>Damage Vulnerabilities</th>
+                <td th:text="${monster.damageVulnerabilities}">-</td></tr>
+            <tr th:if="${monster.damageResistances != null}"><th>Damage Resistances</th>
+                <td th:text="${monster.damageResistances}">-</td></tr>
+            <tr th:if="${monster.damageImmunities != null}"><th>Damage Immunities</th>
+                <td th:text="${monster.damageImmunities}">-</td></tr>
+            <tr th:if="${monster.conditionImmunities != null}"><th>Condition Immunities</th>
+                <td th:text="${monster.conditionImmunities}">-</td></tr>
+        </table>
+
+        <div th:if="${!#lists.isEmpty(monster.specialAbilities)}">
+            <h2>Special Abilities</h2>
+            <p class="ability-entry" th:each="a : ${monster.specialAbilities}">
+                <strong th:text="${a.name + '.'}">Name.</strong> <span th:text="${a.description}">Description</span>
+            </p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(monster.actions)}">
+            <h2>Actions</h2>
+            <p class="ability-entry" th:each="a : ${monster.actions}">
+                <strong th:text="${a.name + '.'}">Name.</strong> <span th:text="${a.description}">Description</span>
+            </p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(monster.reactions)}">
+            <h2>Reactions</h2>
+            <p class="ability-entry" th:each="a : ${monster.reactions}">
+                <strong th:text="${a.name + '.'}">Name.</strong> <span th:text="${a.description}">Description</span>
+            </p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(monster.legendaryActions)}">
+            <h2>Legendary Actions</h2>
+            <p class="ability-entry" th:each="a : ${monster.legendaryActions}">
+                <strong th:text="${a.name + '.'}">Name.</strong> <span th:text="${a.description}">Description</span>
+            </p>
+        </div>
 
         <h2>Add to an encounter</h2>
         <form th:if="${!#lists.isEmpty(encounters)}" th:action="@{/encounters/add}" method="post" class="inline-form">

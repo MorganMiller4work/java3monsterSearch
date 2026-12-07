@@ -9,10 +9,10 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import edu.kirkwood.service.MonsterService;
 
-
 @Controller
 public class AdminController {
-     private final MonsterService monsterService;
+
+    private final MonsterService monsterService;
 
     public AdminController(MonsterService monsterService) {
         this.monsterService = monsterService;
@@ -22,5 +22,11 @@ public class AdminController {
     @ResponseBody
     public String importMonsters(@RequestParam(name = "limit", defaultValue = "50") int limit) throws IOException {
         return monsterService.importMonsters(limit);
+    }
+
+    @GetMapping("/admin/refresh")
+    @ResponseBody
+    public String refreshMonsters(@RequestParam(name = "limit", defaultValue = "50") int limit) {
+        return monsterService.refreshMonsters(limit);
     }
 }

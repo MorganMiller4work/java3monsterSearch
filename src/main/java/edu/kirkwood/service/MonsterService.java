@@ -36,16 +36,24 @@ public class MonsterService {
 
     /** Database first; if it isn't there, fetch from the API and save it. */
     public Optional<MonsterEntity> getMonster(String index) throws IOException {
-        Optional<MonsterEntity> cached = sqlDAO.findByIndex(index);
-        if (cached.isPresent()) {
-            return cached;
+    Optional<MonsterEntity> cached = sqlDAO.findByIndex(index);
+    if (cached.isPresent()) {
+        MonsterEntity entity = cached.get();
+        if (entity.getStrength() == null) {
+            Optional<Monster> fetched = jsonDAO.getMonsterByIndex(index);
+            if (fetched.isPresent()) {
+                sqlDAO.updateDetails(entity.getId(), fetched.get());
+                return sqlDAO.findByIndex(index);
+            }
         }
-        Optional<Monster> fetched = jsonDAO.getMonsterByIndex(index);
-        if (fetched.isEmpty()) {
-            return Optional.empty();
-        }
-        return Optional.of(sqlDAO.save(fetched.get()));
+        return cached;
     }
+    Optional<Monster> fetched = jsonDAO.getMonsterByIndex(index);
+    if (fetched.isEmpty()) {
+        return Optional.empty();
+    }
+    return Optional.of(sqlDAO.save(fetched.get()));
+}
 
     /** Imports monsters from the API that are not in the database yet. */
     public String importMonsters(int limit) throws IOException {
@@ -68,5 +76,31 @@ public class MonsterService {
             }
         }
         return "Imported " + added + " new monsters. Failed: " + (failed.isEmpty() ? "none" : failed);
+    }
+
+    /**
+     * Fills in stats and actions for monsters imported before those were stored.
+     * A monster counts as "not refreshed" while its proficiency bonus is 0.
+     */
+    public String refreshMonsters(int limit) {
+        int updated = 0;
+        List<String> failed = new ArrayList<>();
+
+        for (MonsterEntity e : sqlDAO.findAll()) {
+            if (updated >= limit) break;
+            if (e.getProficiencyBonus() > 0) continue;
+
+            try {
+                Optional<Monster> monster = jsonDAO.getMonsterByIndex(e.getMonsterIndex());
+                if (monster.isPresent()) {
+                    sqlDAO.updateDetails(e.getId(), monster.get());
+                    updated++;
+                }
+            } catch (Exception ex) {
+                System.err.println("Refresh failed for " + e.getMonsterIndex() + ": " + ex.getMessage());
+                failed.add(e.getMonsterIndex());
+            }
+        }
+        return "Refreshed " + updated + " monsters. Failed: " + (failed.isEmpty() ? "none" : failed);
     }
 }

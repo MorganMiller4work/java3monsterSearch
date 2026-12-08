@@ -14,6 +14,11 @@ import edu.kirkwood.model.Json.MonsterSearchResult;
 import edu.kirkwood.model.Monster;
 import edu.kirkwood.model.sql.MonsterEntity;
 
+/**
+ * MonsterService: the rules for monster data.
+ * Searches the saved monsters, gets one monster (database first, then the API if it is missing
+ * or incomplete), imports new monsters from the API, and refreshes older ones with full stats.
+ */
 @Service
 public class MonsterService {
 

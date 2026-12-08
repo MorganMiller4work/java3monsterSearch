@@ -7,6 +7,11 @@ import org.springframework.context.annotation.Configuration;
 import edu.kirkwood.dao.MonsterDAO;
 import edu.kirkwood.dao.json.JsonMonsterDAO;
 
+/**
+ * AppConfig: Spring configuration that builds the app's shared objects.
+ * It creates the one MonsterDAO (a JsonMonsterDAO) using the dnd.api.* settings in
+ * application.properties, so the API address can change without touching any Java code.
+ */
 @Configuration
 public class AppConfig {
 

@@ -15,6 +15,12 @@ import edu.kirkwood.model.sql.EncounterEntity;
 import edu.kirkwood.model.sql.EncounterMonsterEntity;
 import edu.kirkwood.model.sql.MonsterEntity;
 
+/**
+ * EncounterService: the rules for encounters.
+ * Creates encounters (keeping party size and level in range), adds a monster (raising the
+ * quantity if it is already there), removes monsters, deletes encounters, and reads the XP
+ * totals and difficulty from the encounter_summary view in the database.
+ */
 @Service
 public class EncounterService {
 
